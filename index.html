@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Day With Aubree 💜</title>
+
+<style>
+  body {
+    background: radial-gradient(circle at top, #2b0033, #0b0010);
+    font-family: 'Georgia', serif;
+    color: #f4dfff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .box {
+    background: linear-gradient(180deg, #1a001f, #0f000f);
+    padding: 28px;
+    border-radius: 22px;
+    max-width: 520px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(180, 80, 130, 0.6);
+    border: 1px solid rgba(255, 180, 220, 0.25);
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    color: #ffb3d9;
+    font-weight: normal;
+  }
+
+  button {
+    margin: 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #7b1e3a, #5a0070);
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 120, 180, 0.5);
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px rgba(255, 160, 220, 0.8);
+  }
+
+  input {
+    padding: 9px;
+    width: 80%;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    background: #1f0024;
+    color: #ffd9f2;
+    text-align: center;
+  }
+
+  .soft {
+    color: #ff9fd3;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .float {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 10s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- floating hearts / butterflies / flowers -->
+<span class="float" style="left:10%;">🦋</span>
+<span class="float" style="left:25%;">💜</span>
+<span class="float" style="left:40%;">🌸</span>
+<span class="float" style="left:60%;">🖤</span>
+<span class="float" style="left:75%;">🦋</span>
+<span class="float" style="left:90%;">🌺</span>
+
+<div class="box">
+  <h1>A Day With Aubree 💜</h1>
+  <p id="story"></p>
+  <div id="choices"></div>
+</div>
+
+<script>
+let story = document.getElementById("story");
+let choices = document.getElementById("choices");
+
+function clearChoices() { choices.innerHTML = ""; }
+function addButton(text, action) {
+  let btn = document.createElement("button");
+  btn.innerText = text;
+  btn.onclick = action;
+  choices.appendChild(btn);
+}
+
+function start() {
+  story.innerHTML = "<strong>You wake up, Aubree.</strong><br><br>The morning feels soft and quiet.<br><br>What do you do first?";
+  clearChoices();
+  addButton("💬 Text me", textMorning);
+  addButton("🪞 Get ready for the day", jeansSweats);
+}
+
+function textMorning() {
+  story.innerHTML = "Text me something 💕<br><br><input id='msg'><br><br>";
+  clearChoices();
+  addButton("Send", () => {
+    story.innerHTML += "<br><em>“Enjoy your day sweet girl 💜”</em><br><br>";
+    addButton("Next ➜", jeansSweats);
+  });
+}
+
+function jeansSweats() {
+  story.innerHTML = "Pick your fit ✨";
+  clearChoices();
+  addButton("👖 Jeans", topPick);
+  addButton("🩳 Sweats", topPick);
+}
+
+function topPick() {
+  story.innerHTML = "Pick your top 💗";
+  clearChoices();
+  addButton("🧥 Hoodie", sprayPick);
+  addButton("👕 Shirt", sprayPick);
+}
+
+function sprayPick() {
+  story.innerHTML = "Pick a spray 🌸";
+  clearChoices();
+  addButton("✨ Eilish #1", jewelryPick);
+  addButton("✨ Eilish #2", jewelryPick);
+}
+
+function jewelryPick() {
+  story.innerHTML = "Jewelry today?";
+  clearChoices();
+  addButton("📿 Necklace", hairPick);
+  addButton("💎 Bracelet", hairPick);
+}
+
+function hairPick() {
+  story.innerHTML = "How’s your hair today?";
+  clearChoices();
+  addButton("🎀 Ponytail", makeupPick);
+  addButton("🌊 Down", makeupPick);
+}
+
+function makeupPick() {
+  story.innerHTML = "Makeup?";
+  clearChoices();
+  addButton("💄 Makeup", lookGood);
+  addButton("🌸 No makeup", () => {
+    story.innerHTML = "<div class='soft'>You look stunning with no makeup 💜</div><br>";
+    lookGood();
+  });
+}
+
+function lookGood() {
+  story.innerHTML += "<strong>You look so good.</strong><br><br>What’s next?";
+  clearChoices();
+  addButton("💬 Text me", textLater);
+  addButton("🍽️ Eat breakfast", breakfast);
+}
+
+function textLater() {
+  story.innerHTML = "Text me again 💗<br><br><input id='msg2'><br><br>";
+  clearChoices();
+  addButton("Send", () => {
+    story.innerHTML += "<br><em>“Enjoy your day my baby! 💕”</em><br><br>";
+    halfDay();
+  });
+}
+
+function breakfast() {
+  story.innerHTML = "Breakfast time 🍴";
+  clearChoices();
+  addButton("🍝 Alfredo", eatDone);
+  addButton("🥣 Cereal", eatDone);
+}
+
+function eatDone() {
+  story.innerHTML = "<strong>I’m proud of you for eating!! 💗</strong><br><br>";
+  halfDay();
+}
+
+function halfDay() {
+  clearChoices();
+  addButton("📱 Watch TikTok", () => afternoon("You watched TikTok for half the day 😭"));
+  addButton("📞 Call me", () => afternoon("You called me for half the day 💜"));
+}
+
+function afternoon(text) {
+  story.innerHTML = text + "<br><br>What did you do later?";
+  clearChoices();
+  addButton("👯 Hang out with Aliyah & Presley", nightFriends);
+  addButton("🛍️ Shop with your mom", nightMom);
+}
+
+function nightFriends() {
+  story.innerHTML = "You hung out with them till 9pm 🌙";
+  endChoices();
+}
+
+function nightMom() {
+  story.innerHTML = "You shopped with your mom and went to dinner with her 💜";
+  endChoices();
+}
+
+function endChoices() {
+  clearChoices();
+  addButton("😴 Go home & sleep", endGame);
+  addButton("💬 Text me till you fall asleep", endGame);
+}
+
+function endGame() {
+  story.innerHTML =
+    "<strong>The day ends.</strong><br><br>" +
+    "No matter which choices you made…<br><br>" +
+    "<em>I loved every version of today with you, Aubree 💜🦋</em>";
+  clearChoices();
+}
+
+start();
+</script>
+
+</body>
+</html>
